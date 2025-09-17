@@ -1,18 +1,21 @@
-import { test, expect } from '@playwright/test';
+// @ts-check
+const { test, expect } = require('@playwright/test');
 
 test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  // a. Truy cập trang web
+  await page.goto('https://fnb.kiotviet.vn/');
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+  // b. Kiểm tra Title contains text ‘Đăng nhập’
+  await expect(page).toHaveTitle(/Đăng nhập/);
 });
 
 test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+  // a. Truy cập trang
+  await page.goto('https://fnb.kiotviet.vn/');
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+  // b. Click vào link chứa text “Quên mật khẩu”
+  await page.getByRole('link', { name: 'Quên mật khẩu' }).click();
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  // c. Kiểm tra heading có nội dung “Quên mật khẩu”
+  await expect(page.getByRole('heading', { name: 'Quên mật khẩu' })).toBeVisible();
 });
